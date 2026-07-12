@@ -33,3 +33,18 @@
   means enabling the DMA.
 ```
 
+## Interrupt API's
+```c
+- static irqreturn_t my_intr(int irq, void *dev_id); -> irqreturn_t must return the IRQHANDLED or IRQ_NONE
+- int pci_alloc_irq_vectors(struct pci_dev *dev, unsigned int min_vecs,
+		unsigned int max_vecs, unsigned int flags);
+- request_irq(unsigned int irq, irq_handler_t handler, unsigned long flags, const char *name, void *dev);
+
+- free_irq(struct pci_dev *dev, void *dev);
+- pci_free_irq_vectors(struct pci_dev *pdev);
+```
+## MMIO
+```c
+- void __iomem *pci_iomap(struct pci_dev *pdev, int bar, unsigned long maxlen);
+- pci_iounmap(struct pci_dev *pdev, void __iomem *addr);
+```
